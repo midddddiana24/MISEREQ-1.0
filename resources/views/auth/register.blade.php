@@ -7,15 +7,11 @@
 
 @section('content')
     @php
-        $offices = [
-            'MIS Office', 'College of ICT', 'College of Engineering', 'College of Education',
-            'Registrar Office', 'Finance Office', 'Student Affairs', 'Library',
-            'Human Resources', 'Maintenance',
-        ];
+        $offices = config('campus_offices');
     @endphp
 
     <div class="auth-heading">
-        <h2>Create your account</h2>
+        <h1>Create your account</h1>
         <p>Enter your university details to create a secure MIS service portal account.</p>
     </div>
 
@@ -35,7 +31,7 @@
                 <label for="first_name">First name</label>
                 <div class="input-wrap">
                     <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></svg>
-                    <input type="text" id="first_name" name="first_name" value="{{ old('first_name') }}" required autofocus autocomplete="given-name" placeholder="First name">
+                    <input type="text" id="first_name" name="first_name" value="{{ old('first_name') }}" required data-desktop-autofocus autocomplete="given-name" placeholder="First name">
                 </div>
                 @error('first_name')<div class="error-message">{{ $message }}</div>@enderror
             </div>
@@ -63,14 +59,14 @@
             <div class="form-group @error('office') error @enderror">
                 <label for="office">Office / Department</label>
                 <div class="input-wrap">
-                    <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M6 21V7l6-4 6 4v14M9 10h.01M9 14h.01M15 10h.01M15 14h.01M10 21v-3h4v3"/></svg>
+                    <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h18M6 21V7l6-4 6 4v14M9 10h.01M9 14h.01M15 10h.01M15 14h.01M10 21v-3h4v3"/></svg>
                     <select id="office" name="office" required>
-                        <option value="">Select department</option>
-                        @foreach ($offices as $office)
-                            <option value="{{ $office }}" @selected(old('office') === $office)>{{ $office }}</option>
+                        <option value="">Select office / department</option>
+                        @foreach ($offices as $code => $office)
+                            <option value="{{ $office }}" @selected(old('office') === $office)>{{ $office }} ({{ $code }})</option>
                         @endforeach
                     </select>
-                    <svg class="select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+                    <svg class="select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                 </div>
                 @error('office')<div class="error-message">{{ $message }}</div>@enderror
             </div>
@@ -102,7 +98,7 @@
                 <label for="password">Password</label>
                 <div class="input-wrap">
                     <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                    <input type="password" id="password" name="password" required autocomplete="new-password" placeholder="Create a password">
+                    <input type="password" id="password" name="password" required minlength="12" autocomplete="new-password" placeholder="Create a password">
                     <button type="button" class="password-toggle" data-password-toggle="password" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.1 12a10.5 10.5 0 0 1 19.8 0 10.5 10.5 0 0 1-19.8 0Z"/><circle cx="12" cy="12" r="3"/></svg></button>
                 </div>
                 @error('password')<div class="error-message">{{ $message }}</div>@enderror
@@ -112,7 +108,7 @@
                 <label for="password_confirmation">Confirm password</label>
                 <div class="input-wrap">
                     <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                    <input type="password" id="password_confirmation" name="password_confirmation" required autocomplete="new-password" placeholder="Repeat your password">
+                    <input type="password" id="password_confirmation" name="password_confirmation" required minlength="12" autocomplete="new-password" placeholder="Repeat your password">
                     <button type="button" class="password-toggle" data-password-toggle="password_confirmation" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.1 12a10.5 10.5 0 0 1 19.8 0 10.5 10.5 0 0 1-19.8 0Z"/><circle cx="12" cy="12" r="3"/></svg></button>
                 </div>
                 @error('password_confirmation')<div class="error-message">{{ $message }}</div>@enderror
@@ -127,5 +123,4 @@
     </form>
 
     <p class="auth-footer">Already have an account? <a href="{{ route('login') }}" class="text-link">Sign in instead</a></p>
-    <div class="back-home"><a href="{{ route('home') }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg> Back to home</a></div>
 @endsection

@@ -31,11 +31,6 @@ class Kernel extends ConsoleKernel
             ->everyMinute()
             ->onOneServer();
 
-        $schedule->command('system:backup --quiet')
-            ->dailyAt('02:00')
-            ->withoutOverlapping()
-            ->onOneServer();
-
         $schedule->command('queue:prune-failed --hours=168')
             ->dailyAt('03:00')
             ->withoutOverlapping()

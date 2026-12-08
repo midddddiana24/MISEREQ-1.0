@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Http\Middleware\CheckSessionValidity;
 use App\Http\Middleware\CheckTwoFactorAuth;
 use App\Http\Middleware\TrackUserSession;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Tests\TestCase;
 
@@ -36,7 +37,7 @@ class AdminOperationsTest extends TestCase
             ->assertOk()
             ->assertSee('System Operations')
             ->assertSee('Background processing')
-            ->assertSee('Verified backups');
+            ->assertSee('Manual backups');
 
         $this->actingAs($admin)
             ->get(route('admin.operations', ['activity_module' => 'system']))
@@ -66,5 +67,18 @@ class AdminOperationsTest extends TestCase
                 'current_password' => 'incorrect-password',
             ])
             ->assertSessionHasErrorsIn('backup', ['current_password']);
+    }
+
+    public function test_administrator_can_start_a_manual_backup_with_current_password(): void
+    {
+        $admin = $this->createUser(['role' => 'admin', 'is_admin' => true]);
+        Artisan::shouldReceive('call')->once()->with('system:backup')->andReturn(0);
+
+        $this->actingAs($admin)
+            ->post(route('admin.settings.operations.backup'), [
+                'current_password' => 'StrongTestPassword!2026',
+            ])
+            ->assertRedirect()
+            ->assertSessionHas('success');
     }
 }

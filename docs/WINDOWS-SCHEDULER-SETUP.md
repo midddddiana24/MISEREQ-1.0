@@ -104,7 +104,9 @@ powershell.exe
 ```
 
 9. Under **Conditions**, clear **Start the task only if the computer is on AC
-   power** when the host may run on battery.
+   power** when the host may run on battery. Keep the host plugged in for
+   reliable unattended backups; battery-only operation is not an appropriate
+   server configuration.
 10. Under **Settings**:
     - Enable **Run task as soon as possible after a scheduled start is missed**.
     - Set **If the task is already running** to **Do not start a new instance**.
@@ -117,14 +119,32 @@ write to `storage`.
 
 ## 4. Command-line installation
 
-Open PowerShell as an administrator and adjust the project path:
+Open PowerShell as an administrator. Use structured ScheduledTasks cmdlets so
+the action, trigger, and service account are represented separately:
 
 ```powershell
-schtasks /Create /F /SC MINUTE /MO 1 /RU SYSTEM /RL HIGHEST /TN "WVSU MIS Laravel Scheduler" /TR "powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File C:\xampp\htdocs\mis-service-request\scripts\run-scheduler.ps1"
+Unregister-ScheduledTask -TaskName "WVSU MIS Laravel Scheduler" -Confirm:$false -ErrorAction SilentlyContinue
+$action = New-ScheduledTaskAction -Execute "powershell.exe" -Argument '-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "C:\xampp_new\htdocs\mis-service-request\mis-service-request\scripts\run-scheduler.ps1"'
+$trigger = New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 1) -RepetitionDuration (New-TimeSpan -Days 3650)
+$settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable -MultipleInstances IgnoreNew
+$principal = New-ScheduledTaskPrincipal -UserId "SYSTEM" -LogonType ServiceAccount -RunLevel Highest
+Register-ScheduledTask -TaskName "WVSU MIS Laravel Scheduler" -Action $action -Trigger $trigger -Principal $principal -Settings $settings -Force
+Get-ScheduledTask -TaskName "WVSU MIS Laravel Scheduler" | Get-ScheduledTaskInfo
 ```
 
-If the computer does not permit the system account, create the task through the
-Task Scheduler interface and select a dedicated Windows account.
+Do not replace this with a single `schtasks /TR` string. Its quoting can
+swallow `/RU SYSTEM` and `/RL HIGHEST` into the PowerShell `-File` argument,
+creating an enabled task that never runs the script. Do not use
+`[TimeSpan]::MaxValue` for the repetition duration; use a finite long duration
+such as ten years. Also explicitly set `-AllowStartIfOnBatteries`,
+`-DontStopIfGoingOnBatteries`, and `-StartWhenAvailable`: this machine
+previously slept through the 02:00 backup window, and Windows logged a missed
+schedule instead of starting the task after wake. MySQL being
+stopped during testing further masked whether a launch could complete, and
+`MultipleInstancesPolicy IgnoreNew` can drop a trigger if a prior run is still
+active. If the computer does not
+permit the system account, select a dedicated Windows service account through
+Task Scheduler and verify the resulting task XML.
 
 ## 5. Verify the installation
 
@@ -138,7 +158,7 @@ Wait approximately ten seconds, then check:
 
 ```powershell
 schtasks /Query /TN "WVSU MIS Laravel Scheduler" /FO LIST /V
-Get-Content "C:\xampp\htdocs\mis-service-request\storage\logs\scheduler.log" -Tail 20
+Get-Content "C:\xampp_new\htdocs\mis-service-request\mis-service-request\storage\logs\scheduler.log" -Tail 20
 ```
 
 Confirm:

@@ -12,6 +12,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class RegisteredUserController extends Controller
@@ -34,9 +35,11 @@ class RegisteredUserController extends Controller
             'middle_initial' => ['nullable', 'string', 'max:3'],
             'last_name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
-            'office' => ['required', 'string', 'max:255'],
+            'office' => ['required', 'string', 'max:255', Rule::in(array_values(config('campus_offices')))],
             'username' => ['required', 'string', 'max:50', 'unique:users,username'],
             'password' => ['required', 'confirmed', new StrongPassword],
+        ], [
+            'office.in' => 'Please select an office or department from the campus list.',
         ]);
 
         $hashedPassword = Hash::make($request->password);

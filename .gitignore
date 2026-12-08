@@ -102,3 +102,16 @@ apply_sidebar.py
 /check_*.php
 /check-*.php
 /clear_pdf_cache.php
+
+# Local runtime data, database recovery copies, and QA evidence
+/storage/app/*
+!/storage/app/backups/
+!/storage/app/private/
+!/storage/app/public/
+!/storage/app/secure/
+/bootstrap/cache/*
+!/bootstrap/cache/.gitignore
+/coverage-report/
+/cookiejar*.txt
+/debug.log
+/test_output.txt

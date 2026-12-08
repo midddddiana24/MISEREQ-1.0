@@ -1,7 +1,7 @@
 $ErrorActionPreference = 'Stop'
 
 $projectPath = Split-Path -Parent $PSScriptRoot
-$phpPath = 'C:\xampp\php\php.exe'
+$phpPath = 'C:\xampp_new\php\php.exe'
 $logPath = Join-Path $projectPath 'storage\logs\scheduler.log'
 
 if (-not (Test-Path -LiteralPath $phpPath)) {

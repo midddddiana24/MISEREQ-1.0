@@ -104,7 +104,7 @@
 
             <section class="operations-card">
                 <div class="operations-card-head">
-                    <div><h2>Verified backups</h2><p>Database and protected files retained for {{ $backupRetentionDays }} days.</p></div>
+                    <div><h2>Manual backups</h2><p>Create a database and protected-file archive when needed. Saved archives are retained for {{ $backupRetentionDays }} days.</p></div>
                     <span class="health-state {{ $latestBackup ? '' : 'attention' }}">{{ $latestBackup ? 'Available' : 'None' }}</span>
                 </div>
                 <div class="operations-table-wrap">
@@ -130,7 +130,7 @@
                     <button type="submit" class="btn-primary">Create Backup</button>
                     @error('current_password', 'backup')<span class="operations-error">{{ $message }}</span>@enderror
                 </form>
-                <p class="operations-note">Restore remains a protected server operation to prevent accidental replacement of live university records.</p>
+                <p class="operations-note">Backups run only when an administrator selects Create Backup. The verified archive is saved in the server backup directory and appears above. Restore remains a protected server operation.</p>
             </section>
 
             <section class="operations-card">
