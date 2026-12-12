@@ -31,7 +31,7 @@ class GeneratePdfJobCacheTest extends TestCase
             'status' => 'pending',
         ]);
 
-        $cacheKey = 'pdf_v13_'.$request->id.'_'.$request->updated_at->timestamp;
+        $cacheKey = 'pdf_v14_'.$request->id.'_'.$request->updated_at->timestamp;
         Cache::store('file')->forget($cacheKey);
 
         try {

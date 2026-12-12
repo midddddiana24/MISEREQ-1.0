@@ -184,7 +184,7 @@ class UserDashboardController extends Controller implements HasMiddleware
      */
     private function generatePDF(ServiceRequest $serviceRequest): string
     {
-        $cacheKey = 'pdf_v13_'.$serviceRequest->id.'_'.$serviceRequest->updated_at->timestamp;
+        $cacheKey = 'pdf_v14_'.$serviceRequest->id.'_'.$serviceRequest->updated_at->timestamp;
 
         // Try to get from cache first - instant delivery on subsequent requests
         // PDF binaries can exceed MySQL's packet limit when the application's

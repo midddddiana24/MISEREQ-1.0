@@ -42,7 +42,7 @@ class GeneratePdfJob implements ShouldQueue
             $serviceRequest = ServiceRequest::with(['assignedTechnician', 'user'])->findOrFail($this->serviceRequestId);
 
             // Create cache key
-            $cacheKey = 'pdf_v13_'.$serviceRequest->id.'_'.$serviceRequest->updated_at->timestamp;
+            $cacheKey = 'pdf_v14_'.$serviceRequest->id.'_'.$serviceRequest->updated_at->timestamp;
 
             // PDF output is binary and cannot be stored safely in the database
             // cache's text column. Keep it on the file cache, matching the

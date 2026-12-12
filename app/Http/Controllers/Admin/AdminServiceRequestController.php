@@ -586,7 +586,7 @@ class AdminServiceRequestController extends Controller
      */
     private function generatePDF(ServiceRequest $serviceRequest): string
     {
-        $cacheKey = 'pdf_v13_' . $serviceRequest->id . '_' . $serviceRequest->updated_at->timestamp;
+        $cacheKey = 'pdf_v14_' . $serviceRequest->id . '_' . $serviceRequest->updated_at->timestamp;
 
         // Try to get from cache first - instant delivery on subsequent requests
         // Keep generated document bytes out of the database cache. Large PDFs

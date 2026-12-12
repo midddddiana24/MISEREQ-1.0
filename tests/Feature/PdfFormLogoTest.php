@@ -40,7 +40,12 @@ class PdfFormLogoTest extends TestCase
         $record->setRelation('assignedTechnician', null);
 
         $html = view('pdf.'.$view, [$variable => $record])->render();
-        $logo = 'data:image/png;base64,'.base64_encode(file_get_contents(public_path('images/wvsu-logo.png')));
+        $logoPath = public_path('images/wvsu-logo-pdf.png');
+        [$width, $height] = getimagesize($logoPath);
+        $this->assertSame(240, $width);
+        $this->assertSame(240, $height);
+        $this->assertLessThan(100000, filesize($logoPath));
+        $logo = 'data:image/png;base64,'.base64_encode(file_get_contents($logoPath));
         $this->assertStringContainsString('src="'.$logo.'"', $html);
         $this->assertStringNotContainsString('wvsu-janiuay-logo', $html);
 
