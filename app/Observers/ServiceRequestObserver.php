@@ -56,7 +56,9 @@ class ServiceRequestObserver
             unset($serviceRequest->_statusChangeRemarks);
         }
 
-        GeneratePdfJob::dispatch($serviceRequest->id)->afterCommit();
+        if (config('queue.pregenerate_pdfs', true)) {
+            GeneratePdfJob::dispatch($serviceRequest->id)->afterCommit();
+        }
     }
 
     /**
@@ -71,6 +73,8 @@ class ServiceRequestObserver
             'updated_by' => Auth::id() ?? null,
         ]);
 
-        GeneratePdfJob::dispatch($serviceRequest->id)->afterCommit();
+        if (config('queue.pregenerate_pdfs', true)) {
+            GeneratePdfJob::dispatch($serviceRequest->id)->afterCommit();
+        }
     }
 }

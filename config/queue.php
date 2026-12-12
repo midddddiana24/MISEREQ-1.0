@@ -1,6 +1,9 @@
 <?php
 
 return [
+
+    // Disable PDF cache warming on hosts that cannot render PDFs during writes.
+    'pregenerate_pdfs' => env('PDF_PREGENERATE', true),
     'default' => env('QUEUE_CONNECTION', 'database'),
 
     'connections' => [
