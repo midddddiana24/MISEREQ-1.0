@@ -28,6 +28,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        $this->app->make('mail.manager')->extend('gmail_api', fn (array $config) =>
+            new \App\Mail\Transport\GmailApiTransport(
+                $this->app->make(\Illuminate\Http\Client\Factory::class), $config
+            ));
+
         if (config('security.force_https', false)) {
             URL::forceScheme('https');
         }

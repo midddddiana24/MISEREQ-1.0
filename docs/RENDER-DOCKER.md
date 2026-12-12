@@ -70,6 +70,9 @@ provider before inviting users. Existing mailer configuration names alone do
 not install each provider SDK or configure its credentials; that integration
 is a separate step. Render Free blocks ordinary Gmail SMTP ports 465 and 587.
 
+To keep an existing Gmail sender, follow [Gmail API setup](GMAIL-API-RENDER.md).
+The included gmail_api transport uses HTTPS and requires Google OAuth credentials.
+
 ## PDFs, jobs, uploads, and backups
 
 - `PDF_PREGENERATE=false` prevents PDF cache warming during record writes.
