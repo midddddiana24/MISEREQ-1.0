@@ -8,6 +8,7 @@
 @section('content')
     @php
         $offices = config('campus_offices');
+        $passwordRequirements = \App\Rules\StrongPassword::requirements();
     @endphp
 
     <div class="auth-heading">
@@ -22,7 +23,7 @@
         </div>
     @endif
 
-    <form method="POST" action="{{ route('register') }}">
+    <form method="POST" action="{{ route('register') }}" data-password-policy data-password-requirements="{{ json_encode($passwordRequirements) }}">
         @csrf
 
         <div class="form-section">Personal information</div>
@@ -98,9 +99,10 @@
                 <label for="password">Password</label>
                 <div class="input-wrap">
                     <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                    <input type="password" id="password" name="password" required minlength="12" autocomplete="new-password" placeholder="Create a password">
+                    <input type="password" id="password" name="password" class="password-policy-input" required minlength="{{ config('security.password.min_length') }}" autocomplete="new-password" placeholder="Create a password" aria-describedby="password-status password-policy-title password-policy-rules">
                     <button type="button" class="password-toggle" data-password-toggle="password" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.1 12a10.5 10.5 0 0 1 19.8 0 10.5 10.5 0 0 1-19.8 0Z"/><circle cx="12" cy="12" r="3"/></svg></button>
                 </div>
+                <p id="password-status" class="password-policy-status" role="status" aria-live="polite" aria-atomic="true">Enter a password to check the requirements.</p>
                 @error('password')<div class="error-message">{{ $message }}</div>@enderror
             </div>
 
@@ -108,13 +110,25 @@
                 <label for="password_confirmation">Confirm password</label>
                 <div class="input-wrap">
                     <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                    <input type="password" id="password_confirmation" name="password_confirmation" required minlength="12" autocomplete="new-password" placeholder="Repeat your password">
+                    <input type="password" id="password_confirmation" name="password_confirmation" class="password-policy-input" required minlength="{{ config('security.password.min_length') }}" autocomplete="new-password" placeholder="Repeat your password" aria-describedby="password-confirmation-status">
                     <button type="button" class="password-toggle" data-password-toggle="password_confirmation" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.1 12a10.5 10.5 0 0 1 19.8 0 10.5 10.5 0 0 1-19.8 0Z"/><circle cx="12" cy="12" r="3"/></svg></button>
                 </div>
+                <p id="password-confirmation-status" class="password-policy-status" role="status" aria-live="polite" aria-atomic="true">Repeat your password to check that it matches.</p>
                 @error('password_confirmation')<div class="error-message">{{ $message }}</div>@enderror
             </div>
         </div>
-        <p class="password-hint">Use at least 12 characters with uppercase, lowercase, number, and special character.</p>
+        <div class="password-policy-panel">
+            <p id="password-policy-title" class="password-policy-title">Password requirements</p>
+            <ul id="password-policy-rules" class="password-policy-rules">
+                @foreach ($passwordRequirements as $requirement)
+                    <li data-password-rule="{{ $requirement['id'] }}">
+                        <span data-policy-icon aria-hidden="true">—</span>
+                        <span>{{ $requirement['label'] }}</span>
+                        <span class="password-policy-sr-only" data-policy-result>Not checked.</span>
+                    </li>
+                @endforeach
+            </ul>
+        </div>
 
         <button type="submit" class="primary-button">
             <span>Create my account</span>
@@ -124,3 +138,7 @@
 
     <p class="auth-footer">Already have an account? <a href="{{ route('login') }}" class="text-link">Sign in instead</a></p>
 @endsection
+
+@push('scripts')
+    <script src="{{ asset('js/password-policy.js') }}" defer></script>
+@endpush

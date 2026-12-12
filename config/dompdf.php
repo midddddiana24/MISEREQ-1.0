@@ -10,6 +10,7 @@ return [
         'temp_dir' => sys_get_temp_dir(),
         'chroot' => realpath(base_path()),
         'allowed_protocols' => [
+            'data://' => ['rules' => []],
             'file://' => ['rules' => []],
             'http://' => ['rules' => []],
             'https://' => ['rules' => []],
@@ -24,7 +25,7 @@ return [
         'dpi' => 96,
         'enable_php' => false,
         'enable_javascript' => false,
-        'enable_remote' => true,               // ← changed from false to true
+        'enable_remote' => false,              // Forms use embedded/local assets.
         'font_height_ratio' => 1.1,
         'enable_html5_parser' => true,         // ← changed from false to true
     ],

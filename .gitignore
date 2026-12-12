@@ -115,3 +115,5 @@ apply_sidebar.py
 /cookiejar*.txt
 /debug.log
 /test_output.txt
+.env.*
+!.env.example

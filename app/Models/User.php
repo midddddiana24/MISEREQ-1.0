@@ -207,7 +207,7 @@ class User extends Authenticatable implements MustVerifyEmail
 
     public function getPasswordAge(): int
     {
-        return $this->created_at->diffInDays(now());
+        return (int) $this->created_at->diffInDays(now(), true);
     }
 
     // Session Management Methods

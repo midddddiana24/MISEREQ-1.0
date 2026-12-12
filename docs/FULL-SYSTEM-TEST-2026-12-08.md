@@ -2,9 +2,13 @@
 
 ## Result
 
+**December 11 follow-up:** the eight-character password policy and live registration feedback have separate [verification notes and a completed checklist](PASSWORD-POLICY-2026-12-11.md). The results below describe the December 8 system run and have not been relabeled as a new full-suite pass.
+
+**December 11 dependency follow-up:** the [dependency security upgrade report](DEPENDENCY-SECURITY-2026-12-11.md) records the move to Laravel 12/Dompdf 3 and clean production, development-inclusive, and installed Composer audits. The corrected full suite passed **278 tests, 1,680 assertions**, with zero failures, errors, skipped cases, or risky-test flags, in 45 minutes 34.553 seconds. All nine browser/viewport combinations and all 66 responsive checks also passed. The dated December 8 results and outstanding PDF findings below remain historical evidence.
+
 Testing completed. The full PHPUnit run executed 244 cases: **239 passed, 5 failed**, with 1,528 assertions, in 40 minutes 55 seconds. The five failures were in registration/login checks under an inherited file-cache setup. A corrected-cache rerun of both affected classes passed **14/14 tests, 174 assertions**. The full 244-case suite was not repeated after that environment correction, so this report does not claim a green full-suite run.
 
-Browser workflows, compatibility, responsive checks, queue/scheduler execution, and isolated recovery checks passed within the tested scope. Dependency security advisories and PDF layout/performance findings require follow-up before unrestricted campus deployment. This report is not a client-server deployment certificate.
+Browser workflows, compatibility, responsive checks, queue/scheduler execution, and isolated recovery checks passed within the tested scope. The December 8 run identified dependency advisories and PDF layout/performance findings requiring follow-up. Dependency remediation is now recorded in the December 11 report linked above; the PDF findings remain open. This report is not a client-server deployment certificate.
 
 ## Full-system testing checklist
 
@@ -33,8 +37,8 @@ Checked boxes record completed checks on the developer's test environment. Unche
 
 ### Outstanding fixes and verification
 
-- [ ] Review and remediate the 77 dependency advisory entries across 12 packages, prioritizing the critical/high findings; rerun the audit.
-- [ ] Configure the automated test cache before Laravel boots and rerun the entire 244-case suite successfully.
+- [x] Review and remediate the dependency advisories; the December 11 refresh found 94 production entries across 13 packages and the upgraded locked/installed audits report zero. See the [follow-up report](DEPENDENCY-SECURITY-2026-12-11.md).
+- [x] Configure the automated test cache before Laravel boots and rerun the entire suite successfully: December 11 run, 278 tests and 1,680 assertions passed. The original 244-case result below remains unchanged.
 - [ ] Correct the upload-rollback test fixture and assert that the intended attachment-row failure is reached.
 - [ ] Fix the incident PDF's overflowing reporter email.
 - [ ] Fix the service-request PDF's missing check-mark symbol and investigate the Symbol-font rendering warning.
@@ -44,7 +48,7 @@ Checked boxes record completed checks on the developer's test environment. Unche
 - [ ] Complete human review of the outstanding contrast, ARIA, and table accessibility items.
 - [ ] Resolve the code-style failures reported in 32 files and rerun Pint.
 - [ ] Verify the deployed queue retry interval exceeds the PDF job timeout.
-- [ ] Ensure future test storage overrides also isolate the upload disk from application startup.
+- [x] Isolate uploads, compiled views, fonts, sessions, file cache, and backup paths before/during test application startup; verified in the December 11 full run.
 
 ### Client acceptance still required
 
@@ -103,13 +107,15 @@ The full-run failures were the password-boundary registration case, remember-me 
 
 Use those test-specific environment values before Laravel boots on future full runs. The original failures remain in the report and raw JUnit output; the full run has not been relabeled as passing. This was a test-invocation issue identified during this task, not evidence that the five corresponding production workflows all fail.
 
-### Production dependency advisories — release blocker
+### Production dependency advisories — historical finding
+
+**Resolved in the December 11 dependency follow-up:** the finding below describes the original December 8 lock. Current audit results are recorded in the [upgrade report](DEPENDENCY-SECURITY-2026-12-11.md).
 
 `composer audit --locked --no-dev --format=json` reports 77 entries across 12 production packages: 1 critical, 15 high, 44 medium, 9 low, and 8 without a supplied severity. Affected packages include Laravel, Dompdf, Guzzle, CommonMark, Flysystem, and Symfony components. This is a dependency audit result; exploitability of every advisory through this application's routes was not established.
 
 The audited lock file contains Laravel 10.50.2 and Dompdf 2.0.8.
 
-The critical entry concerns Laravel TokenGuard non-string API credentials: [GHSA-f9x3-7vq9-cph6](https://github.com/advisories/GHSA-f9x3-7vq9-cph6). Plan dependency remediation and rerun regression/security checks before unrestricted shared deployment. No package versions or lock files were changed during this task.
+The critical entry concerns Laravel TokenGuard non-string API credentials: [GHSA-f9x3-7vq9-cph6](https://github.com/advisories/GHSA-f9x3-7vq9-cph6). This prompted dependency remediation and regression/security checks in the December 11 follow-up. No package versions or lock files were changed during the original December 8 testing task.
 
 ### Long office selections are clipped
 

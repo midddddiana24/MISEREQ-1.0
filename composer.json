@@ -2,14 +2,17 @@
     "name": "laravel/laravel",
     "type": "project",
     "description": "The Laravel Framework.",
-    "keywords": ["framework", "laravel"],
+    "keywords": [
+        "framework",
+        "laravel"
+    ],
     "license": "MIT",
     "require": {
-        "php": "^8.1",
+        "php": "^8.2",
         "bacon/bacon-qr-code": ">=2.0 <3.0",
-        "barryvdh/laravel-dompdf": "^2.1",
-        "guzzlehttp/guzzle": "^7.2",
-        "laravel/framework": "^10.0",
+        "barryvdh/laravel-dompdf": "^3.1.2",
+        "guzzlehttp/guzzle": "^7.15.2",
+        "laravel/framework": "^12.74",
         "laravel/tinker": "^2.8",
         "pragmarx/google2fa-laravel": "^2.3",
         "sentry/sentry-laravel": "^4.27.0"
@@ -19,8 +22,8 @@
         "laravel/pint": "^1.0",
         "laravel/sail": "^1.18",
         "mockery/mockery": "^1.4.4",
-        "nunomaduro/collision": "^7.0",
-        "phpunit/phpunit": "^10.1",
+        "nunomaduro/collision": "^8.8",
+        "phpunit/phpunit": "^11.5",
         "spatie/laravel-ignition": "^2.0"
     },
     "autoload": {
@@ -75,7 +78,7 @@
         "lint:fix": "Fix code style with Pint",
         "test": "Run the PHPUnit test suite",
         "test:coverage": "Run tests with text coverage output",
-        "security-check": "Check dependencies for known security advisories (informational; run separately because known advisories currently fail the exit code)",
+        "security-check": "Check installed dependencies for known security advisories",
         "qa": "Run all quality gates: style, composer.json validation, tests"
     },
     "extra": {
@@ -94,7 +97,7 @@
             "php-http/discovery": true
         },
         "audit": {
-            "block-insecure": false
+            "block-insecure": true
         }
     },
     "minimum-stability": "stable",

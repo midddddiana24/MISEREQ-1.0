@@ -1,6 +1,6 @@
 # MISEREQ — Client Setup and Startup Manual
 
-Updated: December 8, 2026
+Updated: December 11, 2026
 
 This guide explains how to open the MIS Service Request System on a Windows computer using XAMPP, PHP, Composer, and Laravel. Give the client the complete application folder, this guide, and the supplied SQL file. Passwords and the completed `.env` file must be transferred privately.
 
@@ -17,7 +17,7 @@ Use a release prepared by the technician. Leave developer test artifacts, test a
 - `MISEREQ-EMPTY-SCHEMA.sql` for a new installation, or an authorized backup for an existing installation.
 - Working email/SMTP settings supplied by the installation technician.
 
-The application is Laravel 10. Its pages use bundled assets; normal startup does not require `npm install` or `npm run dev`.
+The application is Laravel 12 and requires PHP 8.2 or later within the supported PHP 8 range. This release was checked with PHP 8.2.12. Its pages use bundled assets; normal startup does not require `npm install` or `npm run dev`.
 
 ## 2. First-time setup — do this once
 
@@ -218,6 +218,10 @@ For an Apache deployment, the technician must point the site's document root to 
 
 ## 5. Requester quick steps
 
+When registering, resetting, or changing your password, use at least **8 characters** with an uppercase letter, a lowercase letter, a number, and a special character. Do not repeat the same character three times consecutively. Longer passwords are allowed.
+
+During registration, the password field turns red while a requirement is missing and green when all requirements are met. The checklist explains what to add. Confirm password turns green when it matches a valid password. Empty fields stay neutral.
+
 1. Create an account and select your office from the 34 campus choices.
 2. Verify your email and sign in.
 3. Open **Service Requests**, **ICT Incidents**, or **Preventive Maintenance**, then choose the relevant form.
@@ -270,6 +274,6 @@ After editing `.env`, run `php artisan config:clear`, then restart the Laravel s
 
 The installation technician must verify real email delivery, HTTPS/web-server configuration, backups and separate recovery, and startup after a reboot on the client's computer. Automated tests on the developer's machine do not replace client acceptance.
 
-The [current testing report](docs/FULL-SYSTEM-TEST-2026-12-08.md) lists dependency security advisories that need review before campus-wide release.
+The [December 11 dependency security report](docs/DEPENDENCY-SECURITY-2026-12-11.md) records the dependency upgrade and audit results. Keep the supplied `composer.lock` with this release. The [full-system testing report](docs/FULL-SYSTEM-TEST-2026-12-08.md) also records outstanding PDF and client acceptance checks.
 
-Framework command references: [Laravel installation](https://laravel.com/docs/10.x/installation), [queue workers](https://laravel.com/docs/10.x/queues), and [scheduling](https://laravel.com/docs/10.x/scheduling).
+Framework command references: [Laravel installation](https://laravel.com/docs/12.x/installation), [queue workers](https://laravel.com/docs/12.x/queues), and [scheduling](https://laravel.com/docs/12.x/scheduling).

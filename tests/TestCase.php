@@ -12,6 +12,13 @@ abstract class TestCase extends BaseTestCase
     public function createApplication()
     {
         $app = require __DIR__.'/../bootstrap/app.php';
+        $app->useStoragePath($app->basePath('storage/framework/testing/application'));
+        foreach (['app/secure', 'app/private', 'app/public', 'framework/cache/data', 'framework/sessions', 'framework/views', 'fonts', 'logs'] as $directory) {
+            $path = $app->storagePath($directory);
+            if (! is_dir($path)) {
+                mkdir($path, 0777, true);
+            }
+        }
         $app->make(Kernel::class)->bootstrap();
         $app->detectEnvironment(fn () => 'testing');
 
@@ -33,6 +40,14 @@ abstract class TestCase extends BaseTestCase
             'session.secure' => false,
             'security.force_https' => false,
             'backup.directory' => storage_path('app/testing-backups'),
+            'filesystems.disks.secure.root' => storage_path('app/secure'),
+            'filesystems.disks.local.root' => storage_path('app/private'),
+            'filesystems.disks.public.root' => storage_path('app/public'),
+            'cache.stores.file.path' => storage_path('framework/cache/data'),
+            'session.files' => storage_path('framework/sessions'),
+            'view.compiled' => storage_path('framework/views'),
+            'dompdf.options.font_dir' => storage_path('fonts'),
+            'dompdf.options.font_cache' => storage_path('fonts'),
         ]);
 
         return $app;

@@ -574,6 +574,20 @@
             body::before { top: 50%; right: -10vw; width: min(35vw, 190px); }
         }
 
+        .input-wrap .password-policy-input[data-password-state="valid"] { border-color: var(--success); box-shadow: 0 0 0 1px var(--success); }
+        .input-wrap .password-policy-input[data-password-state="invalid"] { border-color: var(--danger); box-shadow: 0 0 0 1px var(--danger); }
+        .input-wrap .password-policy-input:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+        .password-policy-status { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+        .password-policy-status[data-password-state="valid"], .password-policy-rules li[data-password-state="valid"] { color: var(--success); }
+        .password-policy-status[data-password-state="invalid"], .password-policy-rules li[data-password-state="invalid"] { color: var(--danger); }
+        .password-policy-panel { margin: 0 0 20px; padding: 14px; border: 1px solid var(--line); border-radius: 8px; }
+        .password-policy-title { margin: 0 0 10px; font-size: 14px; font-weight: 700; }
+        .password-policy-rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; margin: 0; padding: 0; list-style: none; }
+        .password-policy-rules li { display: flex; align-items: baseline; gap: 7px; min-width: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+        .password-policy-rules [data-policy-icon] { flex: 0 0 14px; font-weight: 700; }
+        .password-policy-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+        @media (max-width: 600px) { .password-policy-rules { grid-template-columns: 1fr; } }
+
         @media (prefers-reduced-motion: reduce) {
 
             *,

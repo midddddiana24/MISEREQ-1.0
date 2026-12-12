@@ -6,20 +6,10 @@ use App\Models\ServiceRequest;
 use App\Services\AdminActivityLogger;
 use App\Services\EmailNotificationService;
 use App\Services\ServiceRequestWorkflow;
-use Illuminate\Contracts\Console\Kernel;
-use PHPUnit\Framework\TestCase;
+use Tests\TestCase;
 
 class ServiceRequestWorkflowStateTest extends TestCase
 {
-    private static $application;
-
-    public static function setUpBeforeClass(): void
-    {
-        parent::setUpBeforeClass();
-        self::$application = require dirname(__DIR__, 2).'/bootstrap/app.php';
-        self::$application->make(Kernel::class)->bootstrap();
-    }
-
     private function workflow(): ServiceRequestWorkflow
     {
         return new ServiceRequestWorkflow(

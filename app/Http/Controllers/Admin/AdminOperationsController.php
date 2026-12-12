@@ -38,7 +38,7 @@ class AdminOperationsController extends Controller
             'open' => $requests->whereIn('status', ServiceRequest::OPEN_STATUSES)->count(),
             'average_resolution_hours' => round((float) $closedRequests->filter(fn ($item) => $item->closed_at || $item->date_completed)
                 ->avg(function ($item) {
-                    return $item->created_at->diffInMinutes($item->closed_at ?: $item->date_completed) / 60;
+                    return (int) $item->created_at->diffInMinutes($item->closed_at ?: $item->date_completed, true) / 60;
                 }), 1),
             'average_feedback' => round((float) $requests->whereNotNull('feedback_rating')->avg('feedback_rating'), 1),
             'reopened' => $requests->where('status', 'reopened')->count(),

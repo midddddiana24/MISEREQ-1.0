@@ -20,6 +20,7 @@ const paths = [
     if (!username || !password) throw new Error('ADMIN_QA_USERNAME and ADMIN_QA_PASSWORD are required.');
     const browser = await chromium.launch({ headless: true });
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    context.setDefaultTimeout(Number(process.env.ADMIN_QA_TIMEOUT_MS || 30000));
     const page = await context.newPage();
     const results = [];
 
@@ -53,6 +54,9 @@ const paths = [
             });
         }
 
+        if (process.env.ADMIN_QA_STORAGE_STATE) {
+            await context.storageState({ path: process.env.ADMIN_QA_STORAGE_STATE });
+        }
         console.log(JSON.stringify({ landing, results }, null, 2));
         if (results.some((result) => result.status !== 200 || result.violations.length > 0)) process.exitCode = 1;
     } finally {

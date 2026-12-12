@@ -14,7 +14,7 @@ return [
 
     'password' => [
         // Minimum password length
-        'min_length' => 12,
+        'min_length' => 8,
 
         // Password expiration (in days)
         'expiration_days' => 90,

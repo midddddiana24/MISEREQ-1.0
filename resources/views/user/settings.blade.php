@@ -581,15 +581,15 @@
                             </div>
                             <div class="field">
                                 <label for="password">New password</label>
-                                <input id="password" type="password" name="password" autocomplete="new-password" required>
+                                <input id="password" type="password" name="password" autocomplete="new-password" minlength="{{ config('security.password.min_length') }}" required>
                                 @error('password')<span class="field-error">{{ $message }}</span>@enderror
                             </div>
                             <div class="field">
                                 <label for="password_confirmation">Confirm password</label>
-                                <input id="password_confirmation" type="password" name="password_confirmation" autocomplete="new-password" required>
+                                <input id="password_confirmation" type="password" name="password_confirmation" autocomplete="new-password" minlength="{{ config('security.password.min_length') }}" required>
                             </div>
                         </div>
-                        <span class="field-help">Use at least 12 characters with uppercase, lowercase, number, and symbol.</span>
+                        <span class="field-help">Use at least {{ config('security.password.min_length') }} characters with uppercase, lowercase, number, and symbol. Do not repeat the same character three times in a row.</span>
                         <div class="form-actions"><button type="submit" class="button">Update Password</button></div>
                     </form>
                 </section>

@@ -30,7 +30,7 @@ class AuthenticationAndSecurityTest extends TestCase
         }
     }
 
-    public function test_registration_requires_twelve_characters_and_accepts_exactly_twelve(): void
+    public function test_registration_requires_eight_characters_and_accepts_exactly_eight(): void
     {
         Mail::fake();
         $suffix = Str::lower(Str::random(10));
@@ -42,7 +42,7 @@ class AuthenticationAndSecurityTest extends TestCase
             'username' => "password_{$suffix}",
         ];
 
-        foreach (['Abcdefghi1!', 'Abcdefgh1!é'] as $shortPassword) {
+        foreach (['Abcd1!x', 'Abc1!😀x'] as $shortPassword) {
             $this->post('/register', $details + [
                 'password' => $shortPassword,
                 'password_confirmation' => $shortPassword,
@@ -51,7 +51,7 @@ class AuthenticationAndSecurityTest extends TestCase
             $this->assertDatabaseMissing('users', ['email' => $details['email']]);
         }
 
-        $validPassword = 'Abcdefghij1!';
+        $validPassword = 'Abcd12!x';
         $this->post('/register', $details + [
             'password' => $validPassword,
             'password_confirmation' => $validPassword,
